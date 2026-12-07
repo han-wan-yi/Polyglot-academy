@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polyglot Academy</title>
+<style>
+:root {
+  --bg:#faf9f6; --panel:#fff; --text:#292b27;
+  --muted:#777970; --line:#e8e7df;
+  --accent:#586c54; --soft:#edf1e9;
+}
+[data-theme="dark"] {
+  --bg:#191c19; --panel:#252a25; --text:#f1f0e9;
+  --muted:#b7b9b0; --line:#41463f;
+  --accent:#b6cba9; --soft:#343d32;
+}
+* {box-sizing:border-box}
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font:16px/1.6 Arial,sans-serif;
+  transition:background .2s,color .2s;
+}
+header {
+  padding:22px 6%; border-bottom:1px solid var(--line);
+  display:flex; justify-content:space-between; align-items:center;
+  gap:12px; flex-wrap:wrap;
+}
+.logo {font:26px Georgia,serif}
+.tagline {font-size:11px;letter-spacing:2px;color:var(--muted)}
+button {
+  cursor:pointer; border:1px solid var(--line);
+  background:var(--panel); color:var(--text);
+  border-radius:10px; padding:10px 14px;
+}
+button:hover {border-color:var(--accent)}
+.tools {display:flex;gap:8px}
+.layout {
+  max-width:1100px; margin:35px auto; padding:0 22px;
+  display:grid; grid-template-columns:190px 1fr; gap:35px;
+}
+nav {border-right:1px solid var(--line);padding-right:18px}
+nav button {display:block;width:100%;text-align:left;margin-bottom:8px;border-color:transparent}
+nav button.active {background:var(--soft);color:var(--accent)}
+main {min-width:0}
+.eyebrow {color:var(--accent);letter-spacing:2px;font-size:12px}
+h1 {font:clamp(35px,5vw,58px)/1.12 Georgia,serif;margin:12px 0}
+h2 {font:28px Georgia,serif;margin:28px 0 15px}
+p {color:var(--muted)}
+.grid {display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.language {
+  text-align:left;min-height:135px;padding:17px;
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:15px;
+}
+.flag {font-size:26px}
+.language strong {display:block;margin-top:9px;font-size:17px}
+.language small {color:var(--muted)}
+.panel {
+  margin-top:20px;padding:22px;background:var(--panel);
+  border:1px solid var(--line);border-radius:15px;
+}
+.chips {display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.chip {background:var(--soft);color:var(--accent);padding:6px 12px;border-radius:30px;font-size:13px}
+.letters {display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.letter {font-size:19px;min-width:43px}
+.lesson {padding:13px;border:1px solid var(--line);border-radius:10px;margin:9px 0}
+.hidden {display:none}
+footer {text-align:center;padding:30px;color:var(--muted);font-size:12px}
+@media(max-width:700px) {
+  .layout {grid-template-columns:1fr;gap:15px}
+  nav {border-right:0;border-bottom:1px solid var(--line);padding-bottom:12px}
+  nav button {display:inline-block;width:auto}
+  .grid {grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">Polyglot Academy</div>
+    <div class="tagline">THE WORLD IS YOUR CLASSROOM</div>
+  </div>
+  <div class="tools">
+    <button id="languageButton">繁中 / EN</button>
+    <button id="themeButton">☾ Dark</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav>
+  <button class="active" data-page="home" id="navHome">⌂ 總覽</button>
+  <button data-page="courses" id="navCourses">▤ 語言課程</button>
+  <button data-page="practice" id="navPractice">✎ 練習室</button>
+</nav>
+
+<main>
+<section id="home">
+  <div class="eyebrow">A PLACE TO BEGIN</div>
+  <h1 id="heroTitle">從聲音開始，<br>走進每一種語言。</h1>
+  <p id="heroText">由字母、音標與發音規則開始，逐步建立扎實的語言基礎。</p>
+  <h2 id="languageHeading">Your languages</h2>
+  <div class="grid" id="languageGrid"></div>
+  <div class="panel">
+    <div class="eyebrow">OUR APPROACH</div>
+    <h2 id="approachTitle">先理解，再開口。</h2>
+    <p id="approachText">先學文字系統、聲音和 IPA，再進入詞彙、文法與實際運用。</p>
+  </div>
+</section>
+
+<section id="course" class="hidden">
+  <button id="backButton">← 返回總覽</button>
+  <div class="eyebrow" id="courseLabel">LANGUAGE COURSE</div>
+  <h1 id="courseTitle"></h1>
+  <p id="courseDescription"></p>
+  <div class="panel">
+    <h2 id="foundationTitle">第一階段：聲音與文字</h2>
+    <p id="courseIntro"></p>
+    <div class="chips">
+      <span class="chip">Alphabet / Script</span>
+      <span class="chip">IPA</span>
+      <span class="chip">Pronunciation</span>
+      <span class="chip">Syllables</span>
+    </div>
+    <div id="lessons"></div>
+  </div>
+  <div class="panel">
+    <h2 id="soundTitle">發音練習</h2>
+    <p id="soundText">點選字母，嘗試播放裝置提供的語音。</p>
+    <div class="letters" id="letters"></div>
+    <p id="speechStatus"></p>
+  </div>
+</section>
+
+<section id="practice" class="hidden">
+  <div class="eyebrow">PRACTICE ROOM</div>
+  <h1 id="practiceTitle">慢慢練習，穩穩進步。</h1>
+  <p id="practiceText">逐步建立聽、說、讀、寫能力。</p>
+  <div class="panel">
+    <h2>Coming next</h2>
+    <div class="chips">
+      <span class="chip">Vocabulary</span>
+      <span class="chip">Listening</span>
+      <span class="chip">Reading</span>
+      <span class="chip">Writing</span>
+      <span class="chip">Speaking</span>
+      <span class="chip">CEFR</span>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+<footer>Polyglot Academy · The world is your classroom</footer>
+
+<script>
+const languages = [
+ {id:"es",flag:"🇪🇸",name:"Español",zh:"西班牙文",locale:"es-ES",letters:"ABCDEFGHIJKLMNÑOPQRSTUVWXYZ",intro:"Learn the alphabet, vowel sounds, IPA and the difference between the Spanish tap and trill."},
+ {id:"ja",flag:"🇯🇵",name:"日本語",zh:"日文",locale:"ja-JP",letters:"あいうえおかきくけこさしすせそ",intro:"Begin with Hiragana, then Katakana and Kanji, including pronunciation and sound combinations."},
+ {id:"ko",flag:"🇰🇷",name:"한국어",zh:"韓文",locale:"ko-KR",letters:"ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ",intro:"Learn Hangul consonants, vowels, syllable blocks and pronunciation rules."},
+ {id:"fr",flag:"🇫🇷",name:"Français",zh:"法文",locale:"fr-FR",letters:"ABCDEFGHIJKLMNOPQRSTUVWXYZ",intro:"Study the alphabet, accents, nasal vowels, silent letters and French R."},
+ {id:"de",flag:"🇩🇪",name:"Deutsch",zh:"德文",locale:"de-DE",letters:"ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜß",intro:"Study the alphabet, umlauts, ß, vowel length and consonant combinations."},
+ {id:"it",flag:"🇮🇹",name:"Italiano",zh:"意大利文",locale:"it-IT",letters:"ABCDEFGHIJKLMNOPQRSTUVWXYZ",intro:"Learn Italian vowels, consonants, syllables and double consonants."},
+ {id:"pt",flag:"🇵🇹",name:"Português Europeu",zh:"葡萄牙葡萄牙文",locale:"pt-PT",letters:"ABCDEFGHIJKLMNOPQRSTUVWXYZ",intro:"European Portuguese only: alphabet, letter names, vowel reduction, IPA and the different R sounds."}
+];
+
+let currentLanguage="zh";
+let selectedCourse=null;
+
+function renderLanguages(){
+ const grid=document.getElementById("languageGrid");
+ grid.innerHTML="";
+ languages.forEach(item=>{
+  const button=document.createElement("button");
+  button.className="language";
+  button.innerHTML=`<span class="flag">${item.flag}</span><strong>${item.name}</strong><small>${item.zh}</small>`;
+  button.addEventListener("click",()=>openCourse(item.id));
+  grid.appendChild(button);
+ });
+}
+
+function showPage(page){
+ ["home","course","practice"].forEach(id=>{
+  document.getElementById(id).classList.toggle("hidden",id!==page);
+ });
+ document.querySelectorAll("nav button").forEach(button=>{
+  button.classList.toggle("active",button.dataset.page===page || (page==="course"&&button.dataset.page==="courses"));
+ });
+}
+
+function openCourse(id){
+ const item=languages.find(x=>x.id===id);
+ selectedCourse=item;
+ document.getElementById("courseLabel").textContent=item.flag+" LANGUAGE COURSE";
+ document.getElementById("courseTitle").textContent=item.name;
+ document.getElementById("courseDescription").textContent=item.zh+" · "+item.name;
+ document.getElementById("courseIntro").textContent=item.intro;
+ document.getElementById("lessons").innerHTML=[
+  "01 · Alphabet / Writing system",
+  "02 · Letter names and sounds",
+  "03 · IPA and articulation",
+  "04 · Syllables and spelling patterns"
+ ].map(x=>`<div class="lesson">${x}</div>`).join("");
+ const letters=document.getElementById("letters");
+ letters.innerHTML="";
+ Array.from(item.letters).forEach(char=>{
+  const button=document.createElement("button");
+  button.className="letter";
+  button.textContent=char;
+  button.addEventListener("click",()=>speak(char,item.locale));
+  letters.appendChild(button);
+ });
+ showPage("course");
+}
+
+function speak(char,locale){
+ const status=document.getElementById("speechStatus");
+ if(!("speechSynthesis" in window)){
+  status.textContent="Speech playback is unavailable in this browser.";
+  return;
+ }
+ speechSynthesis.cancel();
+ const voice=new SpeechSynthesisUtterance(char);
+ voice.lang=locale;
+ speechSynthesis.speak(voice);
+ status.textContent="Playing "+char+" · "+locale+" (device voice)";
+}
+
+document.getElementById("themeButton").addEventListener("click",()=>{
+ const dark=document.documentElement.dataset.theme!=="dark";
+ document.documentElement.dataset.theme=dark?"dark":"light";
+ document.getElementById("themeButton").textContent=dark?"☀ Light":"☾ Dark";
+});
+
+document.getElementById("languageButton").addEventListener("click",()=>{
+ currentLanguage=currentLanguage==="zh"?"en":"zh";
+ const english=currentLanguage==="en";
+ document.getElementById("languageButton").textContent=english?"EN / 繁中":"繁中 / EN";
+ document.getElementById("navHome").textContent=english?"⌂ Overview":"⌂ 總覽";
+ document.getElementById("navCourses").textContent=english?"▤ Courses":"▤ 語言課程";
+ document.getElementById("navPractice").textContent=english?"✎ Practice":"✎ 練習室";
+ document.getElementById("heroTitle").innerHTML=english?"Begin with sounds.<br>Discover every language.":"從聲音開始，<br>走進每一種語言。";
+ document.getElementById("heroText").textContent=english?"Build a strong foundation through letters, phonetics and pronunciation.":"由字母、音標與發音規則開始，逐步建立扎實的語言基礎。";
+ document.getElementById("languageHeading").textContent=english?"Your languages":"Your languages";
+ document.getElementById("approachTitle").textContent=english?"Understand first. Then speak.":"先理解，再開口。";
+ document.getElementById("approachText").textContent=english?"Start with writing systems, sounds and IPA before vocabulary and grammar.":"先學文字系統、聲音和 IPA，再進入詞彙、文法與實際運用。";
+ document.getElementById("backButton").textContent=english?"← Back to overview":"← 返回總覽";
+ document.getElementById("practiceTitle").textContent=english?"Practice with purpose.":"慢慢練習，穩穩進步。";
+ document.getElementById("practiceText").textContent=english?"Build your listening, speaking, reading and writing skills.":"逐步建立聽、說、讀、寫能力。";
+});
+
+document.querySelectorAll("nav button").forEach(button=>{
+ button.addEventListener("click",()=>showPage(button.dataset.page==="courses"?"home":button.dataset.page));
+});
+document.getElementById("backButton").addEventListener("click",()=>showPage("home"));
+
+renderLanguages();
+</script>
+</body>
+</html>
